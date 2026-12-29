@@ -1,0 +1,21 @@
+meta {
+  name: List Orders
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/orders
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.total: eq 3
+}
+
+docs {
+  تمرین دوم: لیست و شمارش. total=3 فقط قبل از ثبت سفارش تازه درست است.
+}

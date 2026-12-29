@@ -1,0 +1,30 @@
+meta {
+  name: Patch Order Not Found
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/999
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "city": "کرج"
+  }
+}
+
+assert {
+  res.status: eq 404
+  res.body.success: eq false
+}
+
+docs {
+  ویرایش سفارش ناموجود: ۴۰۴.
+}

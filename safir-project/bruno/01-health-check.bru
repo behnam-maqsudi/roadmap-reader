@@ -1,0 +1,21 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq healthy
+  res.body.service: eq Safir Core Assistant
+}
+
+docs {
+  تست ۱ درس: نبض سرور. اگر این جواب نداد، سرور روشن نیست یا پورت اشتباه است.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Cancel Order
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/orders/101/cancel
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "reason": "انصراف از خرید"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+}
+
+docs {
+  تمرین اول: لغو سفارش موجود با دلیل.
+}
