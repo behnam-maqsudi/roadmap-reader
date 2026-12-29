@@ -1,0 +1,25 @@
+meta {
+  name: Get Order After Patch
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/orders/2001
+  body: none
+  auth: bearer
+}
+
+headers {
+  authorization: Bearer {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.headers.x-cache-status: eq MISS
+  res.body.order.status: eq تحویل راننده پیک داده شد
+}
+
+docs {
+  بعد از PATCH کش باطل شده؛ استعلام بعدی MISS است و وضعیت تازه را نشان می‌دهد.
+}

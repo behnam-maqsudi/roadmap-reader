@@ -1,0 +1,29 @@
+meta {
+  name: Patch Missing Order
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/9999
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "status": "x"
+}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  خطای P2025 باید به 404 تبدیل شود.
+}

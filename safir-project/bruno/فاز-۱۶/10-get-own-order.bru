@@ -1,0 +1,23 @@
+meta {
+  name: Get Own Order
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/orders/2001
+  body: none
+  auth: bearer
+}
+
+headers {
+  authorization: Bearer {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  صاحب سفارش آن را می‌بیند.
+}

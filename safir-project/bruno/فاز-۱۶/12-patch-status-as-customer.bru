@@ -1,0 +1,30 @@
+meta {
+  name: Patch Status As Customer
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/2001/status
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-type: application/json
+  authorization: Bearer {{token}}
+}
+
+body:json {
+{
+  "status": "تحویل راننده پیک داده شد"
+}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  مشتری عادی اجازه تغییر وضعیت ندارد؛ 403 یعنی شناخته‌شده ولی بی‌اجازه.
+}

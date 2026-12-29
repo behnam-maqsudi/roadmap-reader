@@ -1,0 +1,32 @@
+meta {
+  name: Chat Success
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "name": "بهنام",
+  "phone": "09121112233",
+  "message": "سلام سفیر! وضعیت بسته‌ام چه شد؟"
+}
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+}
+
+docs {
+  پیام کاربر و پاسخ سفیر هر دو در جدول ChatMessage ذخیره می‌شوند؛ در Prisma Studio ببین.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Chat With Token
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-type: application/json
+  authorization: Bearer {{token}}
+}
+
+body:json {
+{
+  "message": "سلام سفیر! وضعیت بسته‌ام چه شد؟"
+}
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+}
+
+docs {
+  تست ۴ درس: چت با توکن؛ هویت از توکن می‌آید نه بدنه.
+}

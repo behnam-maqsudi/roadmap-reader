@@ -1,0 +1,33 @@
+meta {
+  name: Register With ADMIN Role
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "name": "مهاجم",
+  "phone": "09120000001",
+  "password": "attackerSecret123",
+  "role": "ADMIN"
+}
+}
+
+assert {
+  res.status: eq 201
+  res.body.user.role: eq CUSTOMER
+}
+
+docs {
+  تلاش برای ادمین‌شدن از ثبت‌نام عمومی باید خنثی شود؛ نقش همیشه CUSTOMER است.
+}

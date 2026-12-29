@@ -1,0 +1,47 @@
+// prisma/schema.prisma — چک‌پوینت فاز ۱۶
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String   @unique
+  // nullable: مشتری‌های فاز ۱۶ رمز ندارند و تا ثبت‌نام/تعیین رمز نمی‌توانند لاگین کنند.
+  // اگر ستون اجباری شود، مایگریشن روی جدول پر از داده شکست می‌خورد.
+  password  String?
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  orders    Order[]
+  messages  ChatMessage[]
+}
+
+model Order {
+  id          String   @id @default(uuid())
+  orderNumber String   @unique
+  itemTitle   String
+  status      String   @default("ثبت اولیه")
+  city        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+}
+
+model ChatMessage {
+  id         String    @id @default(uuid())
+  sender     String
+  content    String
+  createdAt  DateTime  @default(now())
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id])
+}

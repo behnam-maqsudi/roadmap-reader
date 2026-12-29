@@ -1,0 +1,35 @@
+meta {
+  name: Create Order 2001
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/orders
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "orderNumber": "2001",
+  "itemTitle": "کیت رباتیک هوشمند سفیر",
+  "city": "مشهد",
+  "customerName": "بهنام",
+  "customerPhone": "09121112233"
+}
+}
+
+assert {
+  res.status: eq 201
+  res.body.success: eq true
+  res.body.order.orderNumber: eq 2001
+}
+
+docs {
+  تست ۲ درس: ثبت سفارش در دیتابیس. اجرای دوباره همین درخواست باید 409 بدهد (درخواست ۰۳).
+}

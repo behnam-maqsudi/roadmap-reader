@@ -1,0 +1,20 @@
+meta {
+  name: Health DB And Redis
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq healthy
+}
+
+docs {
+  تست ۱ درس: سلامت هم‌زمان PostgreSQL و Redis.
+}

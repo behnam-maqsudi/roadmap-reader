@@ -1,0 +1,20 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq healthy
+}
+
+docs {
+  تست ۱ درس: سلامت سرور و اتصال PostgreSQL. اگر 503 گرفتی، دیتابیس یا DATABASE_URL را چک کن.
+}

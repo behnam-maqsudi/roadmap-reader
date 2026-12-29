@@ -1,0 +1,30 @@
+meta {
+  name: Login Unknown Phone
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "phone": "09000000002",
+  "password": "whatever123"
+}
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  همان پیام درخواست ۰۴؛ شماره‌های ثبت‌شده نباید لو بروند.
+}
