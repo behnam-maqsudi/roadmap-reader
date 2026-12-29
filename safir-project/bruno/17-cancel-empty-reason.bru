@@ -1,0 +1,30 @@
+meta {
+  name: Cancel Empty Reason
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/api/orders/103/cancel
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "reason": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  دلیل خالی: ۴۰۰ و وضعیت سفارش نباید عوض شود.
+}

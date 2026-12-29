@@ -1,0 +1,33 @@
+meta {
+  name: Create Order
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/orders
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "orderNumber": "104",
+    "itemTitle": "کیبورد مکانیکی",
+    "city": "تبریز"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.success: eq true
+  res.body.orderId: eq 104
+}
+
+docs {
+  ثبت سفارش تازه: موفقیت ساخت یعنی ۲۰۱، نه ۲۰۰.
+}

@@ -1,0 +1,1 @@
+{"author":"Behnam","dependencies":{"fastify":"^5.12.7"},"description":"چک‌پوینت پایان فاز ۱۴ پروژهٔ سفیر — تلفنچی رستوران با Fastify و دادهٔ حافظه‌ای","keywords":["safir","fastify","checkpoint","phase-14"],"license":"ISC","main":"server.js","name":"safir-phase-14-checkpoint","scripts":{"dev":"node --watch server.js","start":"node server.js"},"version":"1.0.0"}

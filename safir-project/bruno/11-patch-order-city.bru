@@ -1,0 +1,31 @@
+meta {
+  name: Patch Order City
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/102
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "city": "کرج"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.details.city: eq کرج
+  res.body.details.item: eq کتاب طراحی سیستم
+}
+
+docs {
+  ویرایش جزئی: فقط شهر عوض می‌شود و کالا دست‌نخورده می‌ماند.
+}

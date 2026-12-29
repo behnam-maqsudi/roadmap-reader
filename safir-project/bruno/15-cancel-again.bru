@@ -1,0 +1,30 @@
+meta {
+  name: Cancel Again
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/orders/101/cancel
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "reason": "دوباره"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.success: eq false
+}
+
+docs {
+  لغو دوبارهٔ سفارش لغوشده: تعارض وضعیت یعنی ۴۰۹.
+}

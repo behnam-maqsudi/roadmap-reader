@@ -1,0 +1,20 @@
+meta {
+  name: Get Order Not Found
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/orders/999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.success: eq false
+}
+
+docs {
+  تست ۵ درس: سفارش ناموجود با پیام خودمان ۴۰۴ می‌گیرد.
+}

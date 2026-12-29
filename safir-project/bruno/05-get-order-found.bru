@@ -1,0 +1,22 @@
+meta {
+  name: Get Order Found
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/orders/101
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.orderId: eq 101
+  res.body.details.city: eq تهران
+}
+
+docs {
+  تست ۴ درس: سفارش موجود. قبل از تست لغو اجراش کن تا وضعیت اولیه را ببینی.
+}

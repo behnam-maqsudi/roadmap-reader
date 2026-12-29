@@ -1,0 +1,20 @@
+meta {
+  name: Get Cancelled Order
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/orders/101
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.details.status: eq لغو شده
+}
+
+docs {
+  ماندگاری لغو: تغییر باید در GET بعدی دیده شود؛ وگرنه داده داخل هندلر تعریف شده است.
+}

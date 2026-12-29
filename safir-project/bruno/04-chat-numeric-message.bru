@@ -1,0 +1,30 @@
+meta {
+  name: Chat Numeric Message
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": 123
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  ورودی غیررشته‌ای: اعتبارسنجی نوع باید جلوی ۵۰۰ را بگیرد.
+}
