@@ -135,8 +135,13 @@ export async function loadDocs(): Promise<Doc[]> {
   )
 
   // فایل‌های نمایه (۰۱ و ۰۲) شماره‌ی فاز ندارند؛ آخر می‌روند
+  // ⭐ استثنای گام صفر: فاز ۲۲ (توشه‌گیری آفلاین) باید قبل از فاز ۰۰
+  // خوانده شود، ولی شماره‌اش ۲۲ می‌ماند تا نگاشت کارت/پرسش نشکند.
+  const sortKey = (d: Doc) => (d.num === 22 ? -0.5 : d.num)
   // a.path کلید یکتا است، پس این مرتب‌سازی همیشه پایدار است
-  return entries.sort((a, b) => a.num - b.num || a.path.localeCompare(b.path))
+  return entries.sort(
+    (a, b) => sortKey(a) - sortKey(b) || a.path.localeCompare(b.path),
+  )
 }
 
 /** فقط فهرست عنوان‌ها — بدون محتوا، برای نوار کناری و فهرست. */
