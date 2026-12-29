@@ -1,0 +1,34 @@
+meta {
+  name: Analyze Angry Customer
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "چرا تلفنتون رو جواب نمی‌دید؟ سه روزه پول دادم ولی هیچ بسته‌ای نیومده! خیلی بی‌مسئولیت هستید!"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.degraded: eq false
+  res.body.ai.intent: eq COMPLAINT
+  res.body.ai.sentiment: eq ANGRY
+  res.body.ai.urgency: eq HIGH
+}
+
+docs {
+  تست ۳ درس: مشتری عصبانی و شاکی، بدون شمارهٔ سفارش؛ پس orderNumber باید null باشد و مدل نباید شماره اختراع کند. suggestedReply باید آرامش‌بخش باشد، نه دفاعی.
+}

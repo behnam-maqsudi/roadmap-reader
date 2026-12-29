@@ -1,0 +1,34 @@
+meta {
+  name: Repeated Tool Loop Stopped
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "لوپ بساز: وضعیت سفارش 2001 رو هی چک کن"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.stoppedReason: eq repeated_tool_call
+  res.body.actionsTaken.length: eq 2
+  res.body.actionsTaken[1].output.code: eq REPEATED_TOOL_CALL
+}
+
+docs {
+  مدل شبیه‌سازی‌شده همان ابزار را با همان آرگومان تکرار می‌کند.
+  اجرای دوم انجام نمی‌شود، حلقه با توضیح می‌ایستد و سقف گام هم
+  به‌عنوان بودجهٔ نهایی پشت آن است.
+}

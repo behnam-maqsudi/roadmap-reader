@@ -1,0 +1,20 @@
+meta {
+  name: Get Order Not Found
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/orders/9999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.success: eq false
+}
+
+docs {
+  شمارهٔ ناموجود: گاردریل تحلیل هم همین را چک می‌کند؛ اگر مدل شمارهٔ ۹۹۹۹ اختراع کرد، order در پاسخ تحلیل null می‌ماند و هیچ کنشی روی آن انجام نمی‌شود.
+}

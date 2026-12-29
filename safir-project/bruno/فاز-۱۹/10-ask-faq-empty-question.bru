@@ -1,0 +1,30 @@
+meta {
+  name: Ask FAQ Empty Question
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/ai/ask-faq
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "question": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  سؤال خالی ۴۰۰ می‌گیرد و هیچ مدلی صدا زده نمی‌شود.
+}

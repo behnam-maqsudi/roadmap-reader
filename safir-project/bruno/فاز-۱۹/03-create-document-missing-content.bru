@@ -1,0 +1,30 @@
+meta {
+  name: Create Document Missing Content
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/knowledge/documents
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "title": "سند ناقص"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  سند بدون متن نباید ایندکس شود؛ ۴۰۰ یعنی اشتباه از بدنهٔ توست، نه سرور.
+}

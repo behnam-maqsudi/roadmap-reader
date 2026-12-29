@@ -1,0 +1,33 @@
+meta {
+  name: Chat Without Tool
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "سلام سفیر جان! چطوری؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.actionsTaken.length: eq 0
+  res.body.steps: eq 1
+}
+
+docs {
+  تست ۲ درس: گفتگوی عادی نباید ابزار صدا بزند. actionsTaken خالی یعنی
+  مدل در همان گام اول متن نهایی داده و هیچ داده‌ای خوانده یا عوض نشده است.
+}

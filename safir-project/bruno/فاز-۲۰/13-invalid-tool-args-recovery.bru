@@ -1,0 +1,36 @@
+meta {
+  name: Invalid Tool Args Recovery
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "آرگومان خراب: شهر سفارش 2003 رو به قم تغییر بده"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.actionsTaken.length: eq 2
+  res.body.actionsTaken[0].output.code: eq INVALID_TOOL_ARGS
+  res.body.actionsTaken[1].tool: eq updateOrderCity
+  res.body.actionsTaken[1].output.success: eq true
+  res.body.actionsTaken[1].output.updatedOrder.city: eq قم
+}
+
+docs {
+  مدل اول newCity عددی می‌فرستد؛ Zod رد می‌کند و خطا به مدل برمی‌گردد.
+  مدل در گام بعد آرگومان را اصلاح می‌کند و تغییر انجام می‌شود.
+  خطای ابزار باید به مدل برگردد، نه اینکه درخواست را 500 کند.
+}

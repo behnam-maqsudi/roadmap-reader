@@ -1,0 +1,33 @@
+meta {
+  name: Analyze Track Order
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "سلام خسته نباشید، وضعیت سفارش ۲۰۰۱ من چی شد؟ قرار بود امروز برسه مشهد."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.degraded: eq false
+  res.body.ai.intent: eq TRACK_ORDER
+  res.body.ai.orderNumber: eq 2001
+}
+
+docs {
+  تست ۲ درس: استخراج نیت پیگیری و شمارهٔ سفارش (در پیام با ارقام فارسی آمده و باید 2001 برگردد). اگر degraded:true شد مدل جواب معتبر نداده؛ اگر degraded:false ولی intent اشتباه بود، مدل ضعیف است. فیلد order باید سفارش مشهد را نشان دهد.
+}

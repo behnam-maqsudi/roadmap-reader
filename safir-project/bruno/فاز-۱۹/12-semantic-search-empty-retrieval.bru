@@ -1,0 +1,32 @@
+meta {
+  name: Semantic Search Empty Retrieval
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/knowledge/semantic-search
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "query": "پایتخت کشور استرالیا کجاست؟",
+    "minSimilarity": 0.9
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.count: eq 0
+}
+
+docs {
+  بازیابی خالی خطا نیست: با آستانهٔ بالا هیچ سندی رد نمی‌شود و count صفر است. در ask-faq همین وضعیت به پاسخ رد تبدیل می‌شود.
+}

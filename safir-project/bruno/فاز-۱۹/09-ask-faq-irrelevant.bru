@@ -1,0 +1,32 @@
+meta {
+  name: Ask FAQ Irrelevant Anti Hallucination
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/ai/ask-faq
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "question": "پایتخت کشور استرالیا کجاست؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.grounded: eq false
+  res.body.answer: eq پاسخ این سوال در اسناد و قوانین رسمی سفیر یافت نشد.
+}
+
+docs {
+  تست ۵ درس: آزمون ضدتوهم. مدل اجازه ندارد اطلاعات عمومی بگوید؛ سرور بدون صدا زدن مدل، پاسخ رد برمی‌گرداند و sourcesUsed خالی است.
+}

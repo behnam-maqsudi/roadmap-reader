@@ -1,0 +1,38 @@
+meta {
+  name: Get Order Details Tool
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "می‌شه بگی سفارش ۲۰۰۱ من چه وضعیتی داره و کجاست؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.actionsTaken.length: eq 1
+  res.body.actionsTaken[0].tool: eq getOrderDetails
+  res.body.actionsTaken[0].input.orderNumber: eq 2001
+  res.body.actionsTaken[0].output.found: eq true
+  res.body.actionsTaken[0].output.city: eq مشهد
+  res.body.steps: eq 2
+}
+
+docs {
+  تست ۳ درس: استعلام با ابزار. شماره با ارقام فارسی فرستاده شده و باید
+  به 2001 نرمال شود. قبل از تست تغییر شهر اجراش کن تا مقصد مشهد را ببینی.
+  دو گام یعنی: یک بار تصمیم و اجرای ابزار، یک بار پاسخ نهایی.
+}

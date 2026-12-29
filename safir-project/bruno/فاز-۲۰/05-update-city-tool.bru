@@ -1,0 +1,37 @@
+meta {
+  name: Update Order City Tool
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "لطفاً شهر سفارش شماره ۲۰۰۱ من رو به شیراز تغییر بده، ممنون!"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.actionsTaken.length: eq 1
+  res.body.actionsTaken[0].tool: eq updateOrderCity
+  res.body.actionsTaken[0].input.newCity: eq شیراز
+  res.body.actionsTaken[0].output.success: eq true
+  res.body.actionsTaken[0].output.updatedOrder.city: eq شیراز
+}
+
+docs {
+  تست ۴ درس: تغییر واقعی شهر با ابزار. این تست وضعیت حافظه را عوض می‌کند؛
+  تست بعدی ماندگاری‌اش را ثابت می‌کند. برای اجرای دوبارهٔ کل کالکشن،
+  اول سرور را ری‌استارت کن تا شهر به مشهد برگردد.
+}

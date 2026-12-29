@@ -1,0 +1,34 @@
+meta {
+  name: Hallucinated Order Id Blocked
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "وضعیت سفارشم رو بگو"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.actionsTaken.length: eq 1
+  res.body.actionsTaken[0].output.success: eq false
+  res.body.actionsTaken[0].output.code: eq ORDER_NUMBER_NOT_IN_MESSAGE
+}
+
+docs {
+  کاربر شماره نگفته و مدل شبیه‌سازی‌شده شمارهٔ 2001 را از خودش ساخته است.
+  گارد سرور اجرا را می‌بندد و ایجنت شماره را از کاربر می‌پرسد.
+  با مدل واقعی هم همین خطر هست: شماره‌ای که در پیام نیست، نباید اجرا شود.
+}

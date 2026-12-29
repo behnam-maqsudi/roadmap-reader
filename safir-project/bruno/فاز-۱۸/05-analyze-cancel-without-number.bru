@@ -1,0 +1,32 @@
+meta {
+  name: Analyze Cancel Without Number
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "سلام، می‌خوام سفارشم رو لغو کنم."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.degraded: eq false
+  res.body.ai.intent: eq CANCEL_ORDER
+}
+
+docs {
+  نیت لغو بدون شماره: orderNumber باید null و order باید null باشد و هیچ لغوی اجرا نشود. خروجی مدل فقط تحلیل است؛ کنش واقعی به شمارهٔ راستی‌آزمایی‌شده و تأیید نیاز دارد.
+}

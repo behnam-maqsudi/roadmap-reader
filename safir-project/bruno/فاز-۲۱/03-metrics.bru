@@ -1,0 +1,20 @@
+meta {
+  name: Metrics
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/metrics
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.service: eq safir-core-prod
+}
+
+docs {
+  سناریو ۳ درس: متریک حافظه و آپ‌تایم. heapUsedMB و rssMB عددند (نه رشته). افت ناگهانی uptimeSeconds یعنی کانتینر ری‌استارت شده؛ کنار docker inspect دنبال OOMKilled بگرد.
+}

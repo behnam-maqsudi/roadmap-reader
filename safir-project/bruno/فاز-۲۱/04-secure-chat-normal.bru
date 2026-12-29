@@ -1,0 +1,30 @@
+meta {
+  name: Secure Chat Normal
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/ai/secure-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "سلام سفیر! وضعیت سفارش ۱۰۱ را چک کن"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+}
+
+docs {
+  پیام سالم از اعتبارسنجی و گاردریل عبور می‌کند. پیام بی‌گناه «رمز عبورم را فراموش کردم» هم باید همین‌طور عبور کند؛ الگوی password به‌تنهایی مسدود نیست.
+}

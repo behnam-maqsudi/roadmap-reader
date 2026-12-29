@@ -1,0 +1,22 @@
+meta {
+  name: Get Order Found
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/orders/2001
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.orderId: eq 2001
+  res.body.details.city: eq مشهد
+}
+
+docs {
+  سفارش stub حافظه‌ای چک‌پوینت؛ همان سفارشی که تحلیل تست ۲ باید پیدایش کند و در فیلد order نشان دهد.
+}

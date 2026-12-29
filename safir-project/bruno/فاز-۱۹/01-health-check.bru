@@ -1,0 +1,21 @@
+meta {
+  name: Health and pgvector Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq healthy
+  res.body.pgvector: eq enabled
+}
+
+docs {
+  تست ۱ درس: نبض سرور و نصب بودن اکستنشن vector. اگر ۵۰۳ گرفتی، یا pgvector فعال نیست یا دیتابیس خاموش است؛ فیلد hint و error راه را نشان می‌دهد.
+}

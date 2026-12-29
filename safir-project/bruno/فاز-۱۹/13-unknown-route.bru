@@ -1,0 +1,20 @@
+meta {
+  name: Unknown Route
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/knowledge/unknown
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.success: eq false
+}
+
+docs {
+  مسیر اشتباه تایپی ۴۰۴ می‌گیرد؛ با ۴۰۰ بدنه و ۵۰۲ مدل قاطی‌اش نکن.
+}

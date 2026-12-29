@@ -1,0 +1,30 @@
+meta {
+  name: Semantic Search Empty Query
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/knowledge/semantic-search
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "query": "   "
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  کوئری خالی نباید به مدل امبدینگ برسد؛ بردار متن خالی معنا ندارد.
+}

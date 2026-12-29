@@ -1,0 +1,90 @@
+# پشتهٔ کامل سفیر: برنامه + Postgres/pgvector + Redis
+# سکرت‌ها از فایل .env کنار همین فایل می‌آیند؛ هیچ رمزی در این فایل نیست.
+# آفلاین: هر سه ایمیج باید از قبل روی ماشین باشند.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: safir-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-safir_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD را در .env تنظیم کن}
+      POSTGRES_DB: ${POSTGRES_DB:-safir_db}
+    # فقط روی خود ماشین منتشر می‌شود، نه کل شبکه.
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-safir_admin} -d ${POSTGRES_DB:-safir_db}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    container_name: safir-redis
+    restart: unless-stopped
+    # ماندگاری صف و شمارنده‌ها با AOF؛ بدون آن با ری‌استارت همه‌چیز صفر می‌شود.
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  safir-api:
+    build: .
+    # تگ نسخه‌دار برای rollback؛ latest به‌تنهایی نقطهٔ برگشت نمی‌سازد.
+    image: safir-api:${SAFIR_TAG:-phase21}
+    container_name: safir-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-safir_admin}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-safir_db}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      # مدل محلی روی میزبان است؛ داخل کانتینر localhost یعنی خود کانتینر.
+      AI_BASE_URL: ${AI_BASE_URL:-http://host.docker.internal:11434/v1}
+      AI_MODEL: ${AI_MODEL:-llama3.1}
+      READINESS_REQUIRE_LLM: ${READINESS_REQUIRE_LLM:-false}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-20}
+    # روی لینوکس host.docker.internal خودکار نیست؛ این خط آن را می‌سازد.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # ترتیب شروع کافی نیست؛ صبر می‌کنیم تا وابستگی‌ها واقعاً آماده شوند.
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # سقف حافظه: اگر برنامه نشت کرد، OOM فقط خودش را می‌کشد نه کل ماشین را.
+    mem_limit: ${SAFIR_MEM_LIMIT:-512m}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pgdata:
+  redisdata:

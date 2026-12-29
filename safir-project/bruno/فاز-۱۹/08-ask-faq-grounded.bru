@@ -1,0 +1,32 @@
+meta {
+  name: Ask FAQ Grounded With Citation
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/ai/ask-faq
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "question": "تا چند روز فرصت دارم بستم رو پس بدم و پول پیک با کیه؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.grounded: eq true
+  res.body.sourcesUsed[0].title: eq قانون تعویض و مرجوعی کالا
+}
+
+docs {
+  تست ۴ درس: پاسخ کامل RAG با استناد. متن answer را خودت بخوان: باید ۷ روز و هزینهٔ پیک بر عهدهٔ سفیر را بگوید. اگر grounded=false شد، آستانه برای مدل تو بالاست.
+}

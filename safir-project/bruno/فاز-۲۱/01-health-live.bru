@@ -1,0 +1,20 @@
+meta {
+  name: Health Live
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health/live
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq alive
+}
+
+docs {
+  سناریو ۱ درس: زنده‌بودن پروسس. هیچ وابستگی‌ای چک نمی‌شود؛ حتی با دیتابیس قطع هم باید ۲۰۰ بدهد. اگر پاسخی نیست، خود پروسس یا پورت مشکل دارد.
+}
