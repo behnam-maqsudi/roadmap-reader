@@ -5,8 +5,10 @@
  * هر تغییر، یک کلید از Settings را عوض می‌کند.
  */
 
+import { useRef, useState } from 'react'
 import type { Settings, ThemeName, FontFamily, CodeTheme } from './types'
 import { THEMES, THEME_LABELS, CODE_THEME_LABELS } from './themes'
+import { exportBackup, importBackup } from './backup'
 
 interface Props {
   settings: Settings
@@ -108,6 +110,29 @@ const PRESETS: { name: string; patch: Partial<Settings> }[] = [
 ]
 
 export function SettingsPanel({ settings, onChange, onReset, onClose }: Props) {
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [backupMsg, setBackupMsg] = useState('')
+
+  const onExport = () => {
+    const n = exportBackup()
+    setBackupMsg(
+      n > 0
+        ? 'فایل پشتیبان دانلود شد. جایی امن نگهش دار.'
+        : 'هنوز پیشرفتی برای پشتیبان‌گیری نیست.',
+    )
+  }
+
+  const onImportFile = async (file: File | undefined) => {
+    if (!file) return
+    try {
+      const n = await importBackup(file)
+      setBackupMsg(`${n} بخش بازیابی شد؛ صفحه دوباره بارگذاری می‌شود…`)
+      window.setTimeout(() => window.location.reload(), 800)
+    } catch (e) {
+      setBackupMsg(e instanceof Error ? e.message : 'بازیابی ناموفق بود.')
+    }
+  }
+
   return (
     <aside className="settings-panel" aria-label="تنظیمات نمایش">
       <div className="settings-header">
@@ -135,6 +160,36 @@ export function SettingsPanel({ settings, onChange, onReset, onClose }: Props) {
         <button type="button" className="btn" style={{ width: '100%' }} onClick={onReset}>
           ↺ بازگشت به پیش‌فرض کامل
         </button>
+      </div>
+
+      {/* ── پشتیبان پیشرفت ── */}
+      <div className="settings-group">
+        <div className="settings-group-title">پشتیبان پیشرفت یادگیری</div>
+        <p className="setting-label">
+          پیشرفتت فقط در همین مرورگر است. فایل پشتیبان بگیر تا با پاک‌شدن
+          مرورگر یا عوض‌شدن سیستم، مرورهایت از دست نرود.
+        </p>
+        <div className="preset-row">
+          <button type="button" className="preset-btn" onClick={onExport}>
+            دانلود پشتیبان
+          </button>
+          <button
+            type="button"
+            className="preset-btn"
+            onClick={() => fileRef.current?.click()}
+          >
+            بازیابی از فایل
+          </button>
+        </div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          style={{ display: 'none' }}
+          aria-label="انتخاب فایل پشتیبان"
+          onChange={(e) => void onImportFile(e.target.files?.[0])}
+        />
+        {backupMsg && <p className="setting-label">{backupMsg}</p>}
       </div>
 
       {/* ── پیش‌نمایش زنده ── */}
