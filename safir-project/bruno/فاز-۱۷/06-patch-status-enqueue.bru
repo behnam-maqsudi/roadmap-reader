@@ -1,0 +1,35 @@
+meta {
+  name: Patch Status And Enqueue
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/2001/status
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-type: application/json
+  authorization: Bearer {{adminToken}}
+}
+
+body:json {
+{
+  "status": "تحویل راننده پیک داده شد"
+}
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+}
+
+script:post-response {
+  bru.setVar("jobId", res.body.jobId);
+}
+
+docs {
+  تست ۴ درس: وضعیت عوض، کش باطل و جاب داخل صف می‌رود؛ jobId در متغیر ذخیره می‌شود.
+}

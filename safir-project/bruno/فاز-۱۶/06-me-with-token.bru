@@ -1,0 +1,24 @@
+meta {
+  name: Me With Token
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/auth/me
+  body: none
+  auth: bearer
+}
+
+headers {
+  authorization: Bearer {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.authenticatedUser.role: eq CUSTOMER
+}
+
+docs {
+  هویت از توکن خوانده می‌شود.
+}

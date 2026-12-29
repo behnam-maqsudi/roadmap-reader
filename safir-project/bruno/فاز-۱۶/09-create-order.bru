@@ -1,0 +1,32 @@
+meta {
+  name: Create Own Order
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/orders
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-type: application/json
+  authorization: Bearer {{token}}
+}
+
+body:json {
+{
+  "orderNumber": "2001",
+  "itemTitle": "کیت رباتیک هوشمند سفیر",
+  "city": "مشهد"
+}
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  سفارش به نام خود کاربر لاگین‌شده ثبت می‌شود. اجرای دوباره 409 می‌دهد.
+}

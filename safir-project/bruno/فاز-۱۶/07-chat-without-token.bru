@@ -1,0 +1,29 @@
+meta {
+  name: Chat Without Token
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "message": "سلام"
+}
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  تست ۳ درس: نگهبان بدون توکن راه را می‌بندد.
+}

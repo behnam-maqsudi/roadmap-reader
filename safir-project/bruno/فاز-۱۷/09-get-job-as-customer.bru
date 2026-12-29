@@ -1,0 +1,23 @@
+meta {
+  name: Get Job As Customer
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  authorization: Bearer {{token}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  رهگیری جاب فقط برای مدیر است.
+}

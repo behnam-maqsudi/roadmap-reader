@@ -1,0 +1,19 @@
+meta {
+  name: Unknown Customer Chats
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/customers/09000000001/chats
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  مشتری ناموجود با مشتری بدون پیام فرق دارد؛ این 404 است.
+}

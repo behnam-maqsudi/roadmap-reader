@@ -1,0 +1,30 @@
+meta {
+  name: Patch Order Status
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/2001
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "status": "تحویل انبار داده شد"
+}
+}
+
+assert {
+  res.status: eq 200
+  res.body.order.status: eq تحویل انبار داده شد
+}
+
+docs {
+  تمرین اول درس: به‌روزرسانی وضعیت سفارش.
+}

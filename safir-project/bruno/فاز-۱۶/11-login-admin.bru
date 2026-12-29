@@ -1,0 +1,35 @@
+meta {
+  name: Login Admin
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "phone": "09129990000",
+  "password": "{{adminPassword}}"
+}
+}
+
+assert {
+  res.status: eq 200
+  res.body.user.role: eq ADMIN
+}
+
+script:post-response {
+  bru.setVar("adminToken", res.body.token);
+}
+
+docs {
+  مدیر از seed ساخته شده؛ رمز را در متغیر محیطی adminPassword بگذار، داخل فایل ننویس.
+}

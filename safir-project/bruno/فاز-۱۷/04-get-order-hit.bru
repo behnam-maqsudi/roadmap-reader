@@ -1,0 +1,24 @@
+meta {
+  name: Get Order Cache Hit
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/orders/2001
+  body: none
+  auth: bearer
+}
+
+headers {
+  authorization: Bearer {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.headers.x-cache-status: eq HIT
+}
+
+docs {
+  تست ۳ درس: استعلام دوم از Redis می‌آید.
+}

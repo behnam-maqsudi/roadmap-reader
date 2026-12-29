@@ -1,0 +1,38 @@
+// prisma/schema.prisma — چک‌پوینت فاز ۱۵
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String   @unique
+  createdAt DateTime @default(now())
+  orders    Order[]
+  messages  ChatMessage[]
+}
+
+model Order {
+  id          String   @id @default(uuid())
+  orderNumber String   @unique
+  itemTitle   String
+  status      String   @default("ثبت اولیه")
+  city        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+}
+
+model ChatMessage {
+  id         String    @id @default(uuid())
+  sender     String
+  content    String
+  createdAt  DateTime  @default(now())
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id])
+}

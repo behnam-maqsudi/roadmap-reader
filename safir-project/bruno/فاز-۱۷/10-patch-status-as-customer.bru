@@ -1,0 +1,30 @@
+meta {
+  name: Patch Status As Customer
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/2001/status
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-type: application/json
+  authorization: Bearer {{token}}
+}
+
+body:json {
+{
+  "status": "x"
+}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  نگهبان فاز ۱۶ در فاز ۱۷ هم سر جایش است؛ کش و صف مجوز را حذف نمی‌کنند.
+}

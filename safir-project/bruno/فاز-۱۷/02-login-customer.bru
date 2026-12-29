@@ -1,0 +1,34 @@
+meta {
+  name: Login Customer
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "phone": "09121112233",
+  "password": "customerSecret123"
+}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("token", res.body.token);
+}
+
+docs {
+  توکن مشتری صاحب سفارش ۲۰۰۱.
+}

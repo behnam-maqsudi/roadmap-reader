@@ -1,0 +1,30 @@
+meta {
+  name: Patch Missing Order As Admin
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/orders/9999/status
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-type: application/json
+  authorization: Bearer {{adminToken}}
+}
+
+body:json {
+{
+  "status": "x"
+}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  سفارش ناموجود برای مدیر هم 404 است، نه 500.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Get Job State
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/jobs/{{jobId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  authorization: Bearer {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  تست ۵ درس: رهگیری جاب با شناسه‌ای که از پاسخ PATCH آمد، نه حدس ۱. چند ثانیه بعد completed می‌شود.
+}

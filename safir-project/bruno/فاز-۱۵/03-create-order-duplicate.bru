@@ -1,0 +1,34 @@
+meta {
+  name: Create Duplicate Order
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/orders
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+{
+  "orderNumber": "2001",
+  "itemTitle": "کالای دیگر",
+  "city": "تهران",
+  "customerName": "بهنام",
+  "customerPhone": "09121112233"
+}
+}
+
+assert {
+  res.status: eq 409
+  res.body.success: eq false
+}
+
+docs {
+  شماره تکراری یعنی تعارض با قید یکتایی؛ پاسخ درست 409 است نه 500.
+}

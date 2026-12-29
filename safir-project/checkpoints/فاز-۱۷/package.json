@@ -1,0 +1,29 @@
+{
+  "name": "safir-phase-17-checkpoint",
+  "version": "1.0.0",
+  "description": "چک‌پوینت پایان فاز 17 پروژه سفیر",
+  "main": "server.js",
+  "license": "ISC",
+  "author": "Behnam",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node prisma/seed.js",
+    "worker": "node worker.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.8",
+    "fastify": "^5.12.7",
+    "pg": "^8.23.1",
+    "@fastify/jwt": "^10.2.5",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^6.3.15",
+    "ioredis": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1"
+  }
+}
