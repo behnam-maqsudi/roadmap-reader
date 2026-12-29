@@ -1,0 +1,35 @@
+meta {
+  name: Nonexistent Order
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "شهر سفارش ۹۹۹۹ رو بکن تبریز."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.actionsTaken.length: eq 1
+  res.body.actionsTaken[0].tool: eq updateOrderCity
+  res.body.actionsTaken[0].output.success: eq false
+}
+
+docs {
+  تست ۵ درس: سفارش ناموجود. دقت کن کد HTTP هنوز 200 است؛ شکست داخل
+  خروجی ابزار آمده تا مدل آن را ببیند و به کاربر توضیح دهد، نه اینکه
+  کل درخواست با 404 یا 500 بمیرد.
+}

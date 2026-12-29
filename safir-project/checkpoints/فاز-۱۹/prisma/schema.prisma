@@ -1,0 +1,31 @@
+// prisma/schema.prisma — چک‌پوینت فاز ۱۹ سفیر
+// در ریپوی اصلی این مدل به انتهای اسکیمای موجود (Customer, Order, ChatMessage)
+// اضافه می‌شود؛ این‌جا برای اجرای مستقل چک‌پوینت تنها آمده است.
+//
+// نکتهٔ بُعد: embedding از نوع vector(384) است، هم‌بُعد با مدل all-minilm.
+// مدل nomic-embed-text که در جعبه‌ابزار درس پیشنهاد شده بردار ۷۶۸تایی می‌دهد و
+// با این ستون کار نمی‌کند؛ یا مدل را عوض کن، یا این عدد را ۷۶۸ کن و همهٔ اسناد
+// را از نو ایندکس کن. مخلوط‌کردن بردارهای دو مدل در یک ستون معنا ندارد، چون
+// هر مدل نقشهٔ معنایی خودش را دارد.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// مدل اسناد دانشنامه و قوانین سفیر (KnowledgeDocument) برای RAG و سرچ برداری
+model KnowledgeDocument {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  category  String   @default("RULES")
+  createdAt DateTime @default(now())
+
+  // ستون بردار با بعد ۳۸۴ (منطبق با مدل لوکال all-minilm).
+  // Unsupported یعنی Prisma این ستون را می‌سازد ولی در کلاینت JS تایپش نمی‌کند؛
+  // خواندن و نوشتنش با SQL خام انجام می‌شود، همان کاری که server.js می‌کند.
+  embedding Unsupported("vector(384)")?
+}

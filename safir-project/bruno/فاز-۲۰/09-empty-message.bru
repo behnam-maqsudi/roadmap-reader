@@ -1,0 +1,31 @@
+meta {
+  name: Empty Message
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "   "
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  پیام خالی قبل از صدا زدن مدل رد می‌شود؛ برای ورودی خراب نباید
+  هزینهٔ یک دور مدل پرداخت.
+}

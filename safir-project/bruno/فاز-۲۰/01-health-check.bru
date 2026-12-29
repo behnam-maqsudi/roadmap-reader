@@ -1,0 +1,25 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq healthy
+  res.body.service: eq Safir Autonomous Agent Engine
+  res.body.mode: eq mock
+  res.body.activeTools[0]: eq getOrderDetails
+  res.body.activeTools[1]: eq updateOrderCity
+}
+
+docs {
+  تست ۱ درس: نبض ایجنت و ابزارهای فعال. mode باید mock باشد؛ اگر live بود،
+  assertionهای بقیهٔ کالکشن قطعی نیستند. اگر اصلاً جواب نداد، سرور روشن نیست.
+}

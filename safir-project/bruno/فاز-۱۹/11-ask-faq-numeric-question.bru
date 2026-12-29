@@ -1,0 +1,30 @@
+meta {
+  name: Ask FAQ Numeric Question
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/ai/ask-faq
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "question": 123
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  دام کد درس: question.trim روی عدد خطا می‌داد و ۵۰۰ می‌ساخت. این‌جا اول نوع چک می‌شود.
+}

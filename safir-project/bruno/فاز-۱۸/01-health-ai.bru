@@ -1,0 +1,21 @@
+meta {
+  name: Health And AI Engine
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq healthy
+  res.body.service: eq Safir Core + AI Brain
+}
+
+docs {
+  تست ۱ درس: نبض سرور و موتور AI. فیلد aiEngine را دستی بخوان: connected یعنی سرور Ollama بالاست (نه لزوماً اینکه مدل تنظیم‌شده دانلود شده) و offline یعنی موتور مدل خاموش است ولی خود Fastify زنده است.
+}

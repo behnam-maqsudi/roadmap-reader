@@ -1,0 +1,30 @@
+meta {
+  name: Model Down Fallback Expectation
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "سلام، وضعیت سفارش ۲۰۰۱ من چی شد؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+}
+
+docs {
+  انتظار مدل خاموش: اول Ollama را ببند (یا AI_BASE_URL را به پورت اشتباه بده و سرور را ری‌استارت کن)، بعد این تست را بزن. پاسخ باید در سقف timeout با degraded:true و پاسخ امن برگردد، نه هنگ و نه ۵۰۰ خام؛ و GET /health هم‌زمان aiEngine آفلاین نشان دهد. با مدل روشن، همین تست degraded:false می‌دهد؛ برای همین degraded در assertion نیامده و باید دستی خوانده شود.
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Verify City Changed
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "سفارش 2001 الان کجاست؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.actionsTaken[0].tool: eq getOrderDetails
+  res.body.actionsTaken[0].output.found: eq true
+  res.body.actionsTaken[0].output.city: eq شیراز
+}
+
+docs {
+  راستی‌آزمایی مستقل تست قبل: حرف ایجنت را باور نکن، دوباره استعلام بگیر.
+  اگر شهر هنوز مشهد بود، تغییر فقط در متن پاسخ اتفاق افتاده، نه در داده.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Numeric Message
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": 123
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  پیام عددی: اعتبارسنجی اول نوع را چک می‌کند، بعد trim را.
+  ورودی خراب کلاینت هرگز نباید 500 بسازد.
+}

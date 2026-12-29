@@ -1,0 +1,30 @@
+meta {
+  name: Analyze Missing Message
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "customerPhone": "09120000000"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  بدنه بدون message: شمارهٔ تماس به‌تنهایی کافی نیست و پاسخ ۴۰۰ است.
+}

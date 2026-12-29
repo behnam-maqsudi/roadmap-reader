@@ -1,0 +1,30 @@
+meta {
+  name: Analyze Empty Message
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  پیام خالی باید ۴۰۰ بگیرد و مدل اصلاً صدا زده نشود؛ پاسخ باید فوری برگردد.
+}

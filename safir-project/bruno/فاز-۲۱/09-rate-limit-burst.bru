@@ -1,0 +1,30 @@
+meta {
+  name: Rate Limit Burst (run last, repeat)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/ai/secure-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "پیام سالم برای پر کردن سهمیه"
+  }
+}
+
+assert {
+  res.status: eq 429
+  res.body.error: eq Too Many Requests
+}
+
+docs {
+  سناریو ۴ درس: یک درخواست تنها هیچ‌وقت ۴۲۹ نمی‌سازد. برای تست، RATE_LIMIT_MAX=5 بگذار و همین درخواست را در یک دقیقه بیش از سقف تکرار کن تا assertion سبز شود؛ بدنه retryAfter دارد. این تست را آخر اجرا کن، چون سهمیهٔ همان دقیقه را پر می‌کند. بلافاصله بعدش 01-health-live را بزن: باید هنوز ۲۰۰ بدهد، چون پروب‌ها از عوارضی مستثنا هستند. برای اجرای دوباره صبر کن پنجره تمام شود.
+}

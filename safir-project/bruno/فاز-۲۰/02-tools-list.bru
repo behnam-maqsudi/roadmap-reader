@@ -1,0 +1,24 @@
+meta {
+  name: Tools List
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/ai/tools
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.tools.length: eq 2
+  res.body.tools[0].name: eq getOrderDetails
+  res.body.tools[1].name: eq updateOrderCity
+}
+
+docs {
+  کاتالوگ ابزارها و اسکیمای ورودی هرکدام، بدون صدا زدن مدل.
+  همین تعریف‌ها در هر درخواست agent-chat به مدل داده می‌شوند.
+}

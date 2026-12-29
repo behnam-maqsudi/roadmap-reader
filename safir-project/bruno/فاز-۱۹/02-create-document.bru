@@ -1,0 +1,34 @@
+meta {
+  name: Create Knowledge Document
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/knowledge/documents
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "title": "قانون تعویض و مرجوعی کالا",
+    "content": "مشتریان گرامی می‌توانند تا ۷ روز پس از دریافت بسته، در صورتی که پلمب بسته باز نشده باشد، درخواست عودت وجه یا تعویض ثبت نمایند. هزینه پیک بازگشت بر عهده شرکت سفیر است.",
+    "category": "RULES"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.success: eq true
+  res.body.title: eq قانون تعویض و مرجوعی کالا
+  res.body.embeddingDim: eq 384
+}
+
+docs {
+  تست ۲ درس: ثبت قانون مرجوعی و تولید خودکار امبدینگ. اگر seed زده‌ای، این سند از قبل هست و نسخهٔ دوم ساخته می‌شود. embeddingDim باید ۳۸۴ باشد؛ اگر ۵۰۲ گرفتی، مدل امبدینگ با ستون vector(384) هم‌بُعد نیست.
+}

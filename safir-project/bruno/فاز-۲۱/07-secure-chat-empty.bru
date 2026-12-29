@@ -1,0 +1,30 @@
+meta {
+  name: Secure Chat Empty Message
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/ai/secure-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "   "
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.success: eq false
+}
+
+docs {
+  پیام خالی خطای اعتبارسنجی است، نه موفقیت. در کد درس همین درخواست ۲۰۰ با safePrompt خالی می‌گرفت؛ چک‌پوینت آن را اصلاح کرده است.
+}

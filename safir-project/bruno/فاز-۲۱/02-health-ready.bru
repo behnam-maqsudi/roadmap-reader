@@ -1,0 +1,21 @@
+meta {
+  name: Health Ready
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/health/ready
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.checks.database: eq ok
+  res.body.checks.cache: eq ok
+}
+
+docs {
+  سناریو ۲ درس: آمادگی خدمت. دیتابیس و Redis باید ok باشند. وضعیت مدل در checks.llm جداگانه دیده می‌شود؛ اگر READINESS_REQUIRE_LLM=false و مدل خوابیده باشد، status برابر ready_degraded می‌شود ولی کد هنوز ۲۰۰ است. با دیتابیس قطع انتظار ۵۰۳ و checks.database=disconnected است.
+}

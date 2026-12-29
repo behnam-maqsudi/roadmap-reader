@@ -1,0 +1,19 @@
+meta {
+  name: Unknown Route
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/ai/unknown
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  مسیر ناموجود: این ۴۰۴ مال خود Fastify است و با «سفارش پیدا نشد» فرق دارد؛ املای مسیر و متد را چک کن.
+}

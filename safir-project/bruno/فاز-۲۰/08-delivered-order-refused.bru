@@ -1,0 +1,33 @@
+meta {
+  name: Delivered Order Refused
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/ai/agent-chat
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "شهر سفارش 2002 رو به کرج تغییر بده."
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.actionsTaken[0].tool: eq updateOrderCity
+  res.body.actionsTaken[0].output.success: eq false
+}
+
+docs {
+  سفارش 2002 تحویل داده شده است؛ هندلر ابزار باید تغییر مقصد را رد کند.
+  قانون کسب‌وکار در کد سرور است، نه در پرامپت: مدل هرچه بخواهد،
+  ابزار اجرا نمی‌شود مگر قانون اجازه بدهد.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Semantic Search Paraphrase
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/knowledge/semantic-search
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "query": "اگر جنس رو نپسندیدم چی کار کنم؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.matches[0].title: eq قانون تعویض و مرجوعی کالا
+}
+
+docs {
+  تست ۳ درس: در سؤال واژهٔ مرجوعی نیست، ولی سند مرجوعی باید اول بیاید. عدد similarity را یادداشت کن؛ مبنای کالیبره‌کردن آستانه همان است.
+}

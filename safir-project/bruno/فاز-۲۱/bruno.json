@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Safir-Phase21",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

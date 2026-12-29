@@ -1,0 +1,34 @@
+meta {
+  name: Analyze General Question
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/ai/analyze-message
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "message": "شعبه مرکزی سفیر در روزهای پنجشنبه تا چه ساعتی باز است؟"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.success: eq true
+  res.body.degraded: eq false
+  res.body.ai.intent: eq GENERAL_QUESTION
+  res.body.ai.sentiment: eq NEUTRAL
+  res.body.ai.urgency: eq LOW
+}
+
+docs {
+  تست ۴ درس: سؤال عمومی. دام این تست suggestedReply است: مدل ساعت کاری سفیر را نمی‌داند؛ اگر ساعت دقیق گفت، توهم زده و پاسخش خوش‌فرم ولی دروغ است. رفتار درست ارجاع به پشتیبانی است تا فاز ۱۹ دانشنامه وصل شود.
+}
